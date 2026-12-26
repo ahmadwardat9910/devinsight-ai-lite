@@ -68,3 +68,8 @@ and `sorted_by` is O(n log n) comparisons.
 ## Week 04: Web Interface
 
 - [Run instructions and screenshots](docs/week04/web.md)
+
+## Week 05: Issue Classifier
+
+- [Dataset and method](docs/week05/dataset.md)
+- [Evaluation results](docs/week05/results.md)

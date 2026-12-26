@@ -1,0 +1,107 @@
+id,group,category,text
+1,1,bug,Login button does nothing when clicked
+2,1,bug,Clicking the sign in button has no effect
+3,2,bug,App crashes when uploading a large file
+4,2,bug,Uploading a big attachment makes the application close
+5,3,bug,Password reset email is never sent
+6,3,bug,No message arrives after requesting a new password
+7,4,bug,Wrong total shown in the monthly report
+8,5,bug,Saved changes disappear after refreshing the page
+9,5,bug,Edits are lost when I reload
+10,6,bug,Dates are displayed one day earlier than entered
+11,7,bug,Search returns an error page for names with apostrophes
+12,8,bug,Delete button removes the wrong record
+13,9,bug,User is logged out immediately after signing in
+14,10,bug,Export produces an empty CSV file
+15,11,bug,Profile picture appears upside down
+16,12,bug,Form accepts a negative quantity and then fails
+17,13,bug,Notification badge stays visible after reading all messages
+18,14,bug,Dropdown menu is cut off on small screens
+19,15,bug,Duplicate entries are created when I double click save
+20,16,bug,Server returns 500 when the title contains emoji
+21,17,bug,Dark mode makes button labels invisible
+22,18,bug,Sorting by priority puts low items first
+23,19,bug,Link in the confirmation message leads to a missing page
+24,20,bug,Checkbox state is not kept after editing
+25,21,bug,Calendar skips the last day of February
+26,22,bug,Copy to clipboard copies the previous value
+27,23,bug,The back button shows a blank screen
+28,24,bug,Error message appears even though the save succeeded
+29,25,feature,Add a dark theme option
+30,25,feature,Please provide a night mode for the interface
+31,26,feature,Allow exporting issues to PDF
+32,26,feature,It would be nice to download the list as a PDF
+33,27,feature,Support signing in with a GitHub account
+34,28,feature,Add the ability to assign an issue to a team member
+35,29,feature,Please let users attach screenshots to a report
+36,30,feature,We need email notifications when a status changes
+37,31,feature,Add a due date field to each issue
+38,32,feature,Allow bulk closing of several issues at once
+39,33,feature,Provide a keyboard shortcut for creating a new issue
+40,34,feature,It would help to have comments on issues
+41,35,feature,Add an Arabic language option
+42,36,feature,Let me save my favourite filters
+43,37,feature,Introduce tags so issues can be grouped by module
+44,38,feature,Offer a dashboard with charts of open issues
+45,39,feature,Add a button to reopen closed issues
+46,40,feature,Allow users to follow an issue they care about
+47,41,feature,Please support markdown formatting in descriptions
+48,42,feature,Add an option to print a single issue
+49,43,feature,Let administrators create custom priority levels
+50,44,feature,Provide a public API key for integrations
+51,45,feature,Add a history view showing who changed what
+52,46,feature,Include an undo option after deleting
+53,47,feature,Allow importing issues from a spreadsheet
+54,48,feature,Show an avatar next to each reporter
+55,49,performance,The issue list takes ten seconds to load
+56,49,performance,Opening the list of issues is extremely slow
+57,50,performance,Search is very slow with many records
+58,50,performance,Finding a keyword takes forever
+59,51,performance,The application uses too much memory after an hour
+60,52,performance,Saving a form takes more than five seconds
+61,53,performance,The page freezes while the report is being generated
+62,54,performance,First request after a break takes almost a minute
+63,55,performance,CPU usage stays at full while the app is idle
+64,56,performance,Typing in the description box lags badly
+65,57,performance,Images make the detail page load slowly on mobile
+66,58,performance,Filtering by status times out for large projects
+67,59,performance,The server slows down when several users sign in together
+68,60,performance,Exporting a thousand rows takes several minutes
+69,61,performance,Database queries run once for every row in the table
+70,62,performance,Scrolling through the list is jerky
+71,63,performance,The dashboard downloads far more data than it shows
+72,64,performance,Startup time has doubled since the last release
+73,65,performance,Response time grows steadily the longer the server runs
+74,66,performance,Uploading small files is unreasonably slow
+75,67,performance,The browser tab becomes unresponsive with long lists
+76,68,performance,Battery drains quickly while the page is open
+77,69,performance,Charts take a long time to draw
+78,70,performance,The same resource is requested again and again causing delay
+79,71,performance,Login takes twenty seconds during busy hours
+80,72,performance,Pagination is sluggish on the last pages
+81,73,documentation,The setup guide is missing the database step
+82,73,documentation,Installation instructions do not explain how to create the database
+83,74,documentation,README has a broken link to the API reference
+84,74,documentation,The link to the API docs in the readme does not work
+85,75,documentation,Explain how to run the tests
+86,76,documentation,The API examples show an outdated field name
+87,77,documentation,Add instructions for deploying to the hosting service
+88,78,documentation,The meaning of each status is not described anywhere
+89,79,documentation,There is a spelling mistake in the user guide
+90,80,documentation,Environment variables are not listed in the docs
+91,81,documentation,The architecture diagram does not match the code
+92,82,documentation,Document the error codes returned by the endpoints
+93,83,documentation,The contribution guide does not mention the branch naming rule
+94,84,documentation,Screenshots in the manual show the old design
+95,85,documentation,No explanation of how priority is supposed to be chosen
+96,86,documentation,The changelog has not been updated for the last version
+97,87,documentation,Instructions assume Linux and do not cover Windows
+98,88,documentation,The license file is missing from the repository
+99,89,documentation,Describe the data model in the developer notes
+100,90,documentation,The tutorial command fails because a package is not mentioned
+101,91,documentation,Add a frequently asked questions page
+102,92,documentation,Code comments in the validation module are misleading
+103,93,documentation,The docs do not say which Python version is required
+104,94,documentation,Explain where log files are written
+105,95,documentation,The quick start section is confusing for new users
+106,96,documentation,Sample request in the guide is not valid JSON

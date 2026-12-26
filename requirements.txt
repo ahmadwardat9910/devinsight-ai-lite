@@ -4,5 +4,7 @@ sqlalchemy
 pydantic
 jinja2
 python-multipart
+scikit-learn
+joblib
 pytest
 httpx2
