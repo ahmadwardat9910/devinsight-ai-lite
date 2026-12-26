@@ -52,3 +52,9 @@ O(n^2) for loading n records instead of O(n).
 
 For comparison, `search` scans every title (O(n * m), where m is the title length)
 and `sorted_by` is O(n log n) comparisons.
+
+## Week 02: Requirements and Design
+
+- [SRS](docs/week02/SRS.md)
+- [Backlog](docs/week02/backlog.md)
+- [Diagrams](docs/week02/diagrams.md)
