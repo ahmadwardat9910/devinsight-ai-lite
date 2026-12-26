@@ -1,0 +1,8 @@
+[
+  {"id": 1, "title": "Valid record", "priority": "low", "status": "open"},
+  {"id": 2, "priority": "high", "status": "open"},
+  {"id": 1, "title": "Repeated ID", "priority": "low", "status": "open"},
+  {"id": 3, "title": "Bad priority", "priority": "urgent", "status": "open"},
+  {"id": 4, "title": "Bad status", "priority": "low", "status": "done"},
+  {"id": "five", "title": "Bad ID", "priority": "low", "status": "open"}
+]

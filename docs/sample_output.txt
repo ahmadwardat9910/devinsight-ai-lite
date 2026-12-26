@@ -1,0 +1,56 @@
+$ python main.py data/valid_issues.json --sort priority
+
+Issues sorted by priority:
+  #3   [critical] in_progress App crashes when uploading a large file
+  #1   [high    ] open        Login button does not respond
+  #5   [high    ] closed      Password reset email not sent
+  #4   [medium  ] open        Search results load slowly
+  #2   [low     ] resolved    Typo on the settings page
+
+Summary: 5 issues
+  by status:   {'open': 2, 'resolved': 1, 'in_progress': 1, 'closed': 1}
+  by priority: {'high': 2, 'low': 1, 'critical': 1, 'medium': 1}
+
+$ python main.py data/valid_issues.json --search login
+
+Search results for 'login':
+  #1   [high    ] open        Login button does not respond
+
+Issues sorted by id:
+  #1   [high    ] open        Login button does not respond
+  #2   [low     ] resolved    Typo on the settings page
+  #3   [critical] in_progress App crashes when uploading a large file
+  #4   [medium  ] open        Search results load slowly
+  #5   [high    ] closed      Password reset email not sent
+
+Summary: 5 issues
+  by status:   {'open': 2, 'resolved': 1, 'in_progress': 1, 'closed': 1}
+  by priority: {'high': 2, 'low': 1, 'critical': 1, 'medium': 1}
+
+$ python main.py data/invalid_issues.json
+Rejected records:
+  record 2: title is missing or empty
+  record 3: duplicate id: 1
+  record 4: invalid priority: 'urgent'
+  record 5: invalid status: 'done'
+  record 6: id must be a positive integer
+
+Issues sorted by id:
+  #1   [low     ] open        Valid record
+
+Summary: 1 issues
+  by status:   {'open': 1}
+  by priority: {'low': 1}
+
+$ python main.py data/empty.json
+
+Issues sorted by id:
+  (no issues)
+
+Summary: 0 issues
+  by status:   {}
+  by priority: {}
+
+$ python main.py data/missing.json
+Error: file not found: data/missing.json
+
