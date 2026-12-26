@@ -1,40 +1,14 @@
-"""FastAPI application: create, read, update and delete issues."""
+"""FastAPI application: JSON API and web pages."""
 from contextlib import asynccontextmanager
-from typing import Annotated
 
-from fastapi import Depends, FastAPI, HTTPException, Path, Request, Response
+from fastapi import FastAPI, Response
 from sqlalchemy import select
-from sqlalchemy.exc import SQLAlchemyError
-from sqlalchemy.orm import Session
 
 from .database import Base, make_engine, make_session_factory
+from .deps import IssueId, SessionDep, commit, find_issue
 from .schemas import IssueCreate, IssueRead, IssueUpdate
 from .tables import IssueRecord
-
-
-def get_session(request: Request):
-    with request.app.state.sessions() as session:
-        yield session
-
-
-SessionDep = Annotated[Session, Depends(get_session)]
-IssueId = Annotated[int, Path(ge=1, le=2_147_483_647)]
-
-
-def find_issue(session, issue_id):
-    issue = session.get(IssueRecord, issue_id)
-    if issue is None:
-        raise HTTPException(status_code=404, detail="Issue not found")
-    return issue
-
-
-def commit(session):
-    try:
-        session.commit()
-    except SQLAlchemyError:
-        session.rollback()
-        # Database details are not returned to the client
-        raise HTTPException(status_code=500, detail="Could not save the change") from None
+from .web import router as web_router
 
 
 def create_app(database_url=None):
@@ -47,6 +21,7 @@ def create_app(database_url=None):
         engine.dispose()
 
     app = FastAPI(title="DevInsight AI Lite", lifespan=lifespan)
+    app.include_router(web_router)
 
     @app.post("/issues", response_model=IssueRead, status_code=201)
     def create_issue(data: IssueCreate, session: SessionDep):

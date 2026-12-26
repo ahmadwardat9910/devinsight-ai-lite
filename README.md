@@ -64,3 +64,7 @@ and `sorted_by` is O(n log n) comparisons.
 
 - [Setup, run and API](docs/week03/api.md)
 - [Sample requests and responses](docs/week03/samples.md)
+
+## Week 04: Web Interface
+
+- [Run instructions and screenshots](docs/week04/web.md)

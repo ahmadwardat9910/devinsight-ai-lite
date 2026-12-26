@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}Issue #{{ issue.id }}{% endblock %}
+{% block content %}
+<div class="card mb-3">
+  <div class="card-body">
+    <h1 class="h4">#{{ issue.id }} {{ issue.title }}</h1>
+    <p>
+      <span class="badge text-bg-primary">{{ issue.status }}</span>
+      <span class="badge text-bg-warning">{{ issue.priority }}</span>
+      <span class="badge text-bg-secondary">{{ issue.category or "no category" }}</span>
+    </p>
+    <p style="white-space: pre-wrap">{{ issue.description }}</p>
+    <p class="text-muted small mb-0">
+      Created {{ issue.created_at.strftime("%Y-%m-%d %H:%M") }} UTC,
+      updated {{ issue.updated_at.strftime("%Y-%m-%d %H:%M") }} UTC
+    </p>
+  </div>
+</div>
+
+<form class="row g-2 mb-3" method="post" action="/ui/issues/{{ issue.id }}/status">
+  <div class="col-auto">
+    <label class="visually-hidden" for="status">Status</label>
+    <select class="form-select" id="status" name="status">
+      {% for item in statuses %}
+      <option value="{{ item }}" {% if issue.status == item %}selected{% endif %}>{{ item }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  <div class="col-auto"><button class="btn btn-dark" type="submit">Change status</button></div>
+</form>
+
+<div class="d-flex gap-2">
+  <a class="btn btn-outline-primary" href="/ui/issues/{{ issue.id }}/edit">Edit</a>
+  <form method="post" action="/ui/issues/{{ issue.id }}/delete" onsubmit="return confirm('Delete this issue?')">
+    <button class="btn btn-outline-danger" type="submit">Delete</button>
+  </form>
+  <a class="btn btn-link" href="/">Back to list</a>
+</div>
+{% endblock %}
