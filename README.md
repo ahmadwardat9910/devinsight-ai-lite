@@ -59,3 +59,8 @@ and `sorted_by` is O(n log n) comparisons.
 - [Backlog](docs/week02/backlog.md)
 - [Diagrams](docs/week02/diagrams.md)
 - [Project board](https://github.com/users/ahmadwardat9910/projects/1)
+
+## Week 03: Backend and Database
+
+- [Setup, run and API](docs/week03/api.md)
+- [Sample requests and responses](docs/week03/samples.md)
