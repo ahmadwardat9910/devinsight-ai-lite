@@ -1,85 +1,54 @@
 # DevInsight AI Lite
 
-Field Training 2026/2027
+Field Training 2026/2027. A small issue tracker that suggests a category and warns
+about possible duplicates.
+
+**Live application:** https://devinsight-ai-lite-3bb1.onrender.com
+(a free service: the first request after a pause can take about a minute)
 
 ## Students
 
 | Name | GitHub username |
 |------|-----------------|
-| AHMAD| ahmadwardat9910 |
+| AHMAD | ahmadwardat9910 |
 
-## Week 01: Python Issue-Processing Utility
+## Features
+- Create, view, edit and delete issues; change status and priority
+- Search and filter
+- Reporter and developer accounts with access checks
+- Category suggestion (TF-IDF + Logistic Regression) and duplicate suggestions
 
-Reads issue records from JSON, validates them, searches, sorts and summarizes them.
-All records are fictional.
-
-### Setup
-
-Requires Python 3.8 or newer. No external packages.
-
+## Setup (PowerShell)
     python -m venv .venv
-    # Windows:     .venv\Scripts\activate
-    # Linux/macOS: source .venv/bin/activate
+    .venv\Scripts\activate
+    pip install -r requirements.txt
 
-### Run
+## Run
+    $env:DEV_USERNAME = "choose_a_name"
+    $env:DEV_PASSWORD = "choose-a-password"
+    uvicorn devinsight.api:app --app-dir src
 
-    python main.py data/valid_issues.json --sort priority
-    python main.py data/valid_issues.json --search login
-    python main.py data/invalid_issues.json
-    python main.py data/empty.json
+Open http://127.0.0.1:8000 (API documentation: `/docs`). The developer password
+needs at least 8 characters.
 
-Sample output: [docs/sample_output.txt](docs/sample_output.txt)
+## Test
+    pytest
 
-### Rules
+## Final documentation
+- [Architecture, database and API](docs/week08/architecture.md)
+- [Requirements and evidence](docs/week08/requirements-audit.md)
+- [Known limitations](docs/week08/limitations.md)
+- [Response times](docs/week08/performance.md)
+- [Demonstration plan](docs/week08/demo.md)
+- [Contribution record](docs/week08/contributions.md)
 
-- `id`: positive integer, unique
-- `title`: non-empty text
-- `priority`: low, medium, high, critical
-- `status`: open, in_progress, resolved, closed
-
-### Structure
-
-- `models.py`: `Issue` class and validation
-- `repository.py`: `IssueRepository` (store, search, sort, summary)
-- `storage.py`: JSON reading and file errors
-- `main.py`: command-line input and output
-
-### Complexity
-
-`IssueRepository.get(id)` and the duplicate-ID check use a dictionary, so they take
-O(1) time on average. With a list, each check would scan all records: O(n), and
-O(n^2) for loading n records instead of O(n).
-
-For comparison, `search` scans every title (O(n * m), where m is the title length)
-and `sorted_by` is O(n log n) comparisons.
-
-## Week 02: Requirements and Design
-
-- [SRS](docs/week02/SRS.md)
-- [Backlog](docs/week02/backlog.md)
-- [Diagrams](docs/week02/diagrams.md)
-- [Project board](https://github.com/users/ahmadwardat9910/projects/1)
-
-## Week 03: Backend and Database
-
-- [Setup, run and API](docs/week03/api.md)
-- [Sample requests and responses](docs/week03/samples.md)
-
-## Week 04: Web Interface
-
-- [Run instructions and screenshots](docs/week04/web.md)
-
-## Week 05: Issue Classifier
-
-- [Dataset and method](docs/week05/dataset.md)
-- [Evaluation results](docs/week05/results.md)
-
-## Week 06: Integration
-
-- [Accounts and suggestions](docs/week06/integration.md)
-- [Duplicate detection screenshot](docs/week06/screenshots/duplicates.png)
-
-## Week 07: Testing and Deployment
-
-- Live application: https://devinsight-ai-lite-3bb1.onrender.com
-- [Deployment and verification](docs/week07/deployment.md)
+## Weekly work
+| Week | Work |
+|------|------|
+| 01 | [Python utility sample output](docs/sample_output.txt), run with `python main.py data/valid_issues.json` |
+| 02 | [SRS](docs/week02/SRS.md), [backlog](docs/week02/backlog.md), [diagrams](docs/week02/diagrams.md), [project board](https://github.com/users/ahmadwardat9910/projects/1) |
+| 03 | [API](docs/week03/api.md), [samples](docs/week03/samples.md) |
+| 04 | [Web interface and screenshots](docs/week04/web.md) |
+| 05 | [Dataset and method](docs/week05/dataset.md), [evaluation](docs/week05/results.md) |
+| 06 | [Accounts and suggestions](docs/week06/integration.md) |
+| 07 | [Deployment and verification](docs/week07/deployment.md) |

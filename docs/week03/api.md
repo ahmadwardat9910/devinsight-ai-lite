@@ -1,31 +1,18 @@
-# Week 03: Backend and database
+# Backend and database
 
-## Setup
-    python -m venv .venv
-    .venv\Scripts\activate          # Linux/macOS: source .venv/bin/activate
-    pip install -r requirements.txt
+See the [README](../../README.md) for setup and running.
 
-## Run
-    uvicorn devinsight.api:app --app-dir src --reload
+The tables are created at first start. SQLite is used locally; set `DATABASE_URL`
+for another database.
 
-Interactive documentation: http://127.0.0.1:8000/docs
-
-The tables are created automatically on first start in `devinsight.db` (SQLite).
-Set the `DATABASE_URL` environment variable to use another database.
-
-## Test
-    pytest
-
-## Endpoints
-| Method | Path | Success | Errors |
-|--------|------|---------|--------|
-| POST | /issues | 201 | 422 |
-| GET | /issues | 200 | |
-| GET | /issues/{id} | 200 | 404, 422 |
-| PATCH | /issues/{id} | 200 | 404, 422 |
-| DELETE | /issues/{id} | 204 | 404, 422 |
+| Method | Path | Who | Success | Errors |
+|--------|------|-----|---------|--------|
+| POST | /issues | signed in | 201 | 401, 422 |
+| GET | /issues | anyone | 200 | |
+| GET | /issues/{id} | anyone | 200 | 404, 422 |
+| PATCH | /issues/{id} | developer, or owner of an open issue | 200 | 401, 403, 404, 422 |
+| DELETE | /issues/{id} | developer | 204 | 401, 403, 404 |
+| POST | /suggestions | signed in | 200 | 401, 422 |
+| GET | /health | anyone | 200 | |
 
 Real responses: [samples.md](samples.md)
-
-## Known limitation
-Sign-in and access checks are not implemented yet, so `reporter_id` is empty.
