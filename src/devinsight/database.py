@@ -11,11 +11,19 @@ class Base(DeclarativeBase):
     pass
 
 
+def normalize(url):
+    """Hosted PostgreSQL URLs need the psycopg driver name for SQLAlchemy."""
+    for prefix in ("postgresql://", "postgres://"):
+        if url.startswith(prefix):
+            return "postgresql+psycopg://" + url[len(prefix):]
+    return url
+
+
 def make_engine(url=None):
-    url = url or os.getenv("DATABASE_URL", DEFAULT_URL)
+    url = normalize(url or os.getenv("DATABASE_URL", DEFAULT_URL))
     is_sqlite = url.startswith("sqlite")
     args = {"check_same_thread": False} if is_sqlite else {}
-    engine = create_engine(url, connect_args=args)
+    engine = create_engine(url, connect_args=args, pool_pre_ping=True)
 
     if is_sqlite:
         # SQLite ignores foreign keys unless each connection enables them
