@@ -30,3 +30,11 @@ The trained model `models/category.joblib` is part of the repository. Versions i
 ## Limitations
 A free service sleeps when idle, so the first request afterwards can take about a
 minute. Its local files are temporary, which is why records are stored in Neon.
+
+## Live verification
+
+- URL: https://devinsight-ai-lite-3bb1.onrender.com
+- CI runs: https://github.com/ahmadwardat9910/devinsight-ai-lite/actions
+- A record created from a phone was still there after a manual redeploy.
+
+![After redeploy](screenshots/after-redeploy.png)

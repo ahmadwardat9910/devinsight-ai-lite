@@ -78,3 +78,8 @@ and `sorted_by` is O(n log n) comparisons.
 
 - [Accounts and suggestions](docs/week06/integration.md)
 - [Duplicate detection screenshot](docs/week06/screenshots/duplicates.png)
+
+## Week 07: Testing and Deployment
+
+- Live application: https://devinsight-ai-lite-3bb1.onrender.com
+- [Deployment and verification](docs/week07/deployment.md)
