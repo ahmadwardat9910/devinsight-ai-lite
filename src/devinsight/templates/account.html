@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% set heading = "Sign in" if mode == "login" else "Register" %}
+{% block title %}{{ heading }}{% endblock %}
+{% block content %}
+<h1 class="h3 mb-3">{{ heading }}</h1>
+{% if errors %}
+<div class="alert alert-danger" role="alert">{% for error in errors %}<div>{{ error }}</div>{% endfor %}</div>
+{% endif %}
+<form method="post" action="/{{ mode }}" style="max-width: 24rem">
+  <div class="mb-3">
+    <label class="form-label" for="username">Username</label>
+    <input class="form-control" id="username" name="username" required value="{{ username }}">
+  </div>
+  <div class="mb-3">
+    <label class="form-label" for="password">Password</label>
+    <input class="form-control" type="password" id="password" name="password" required>
+  </div>
+  <button class="btn btn-primary" type="submit">{{ heading }}</button>
+</form>
+{% endblock %}

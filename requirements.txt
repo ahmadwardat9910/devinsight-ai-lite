@@ -4,6 +4,7 @@ sqlalchemy
 pydantic
 jinja2
 python-multipart
+itsdangerous
 scikit-learn
 joblib
 pytest

@@ -73,3 +73,8 @@ and `sorted_by` is O(n log n) comparisons.
 
 - [Dataset and method](docs/week05/dataset.md)
 - [Evaluation results](docs/week05/results.md)
+
+## Week 06: Integration
+
+- [Accounts and suggestions](docs/week06/integration.md)
+- [Duplicate detection screenshot](docs/week06/screenshots/duplicates.png)

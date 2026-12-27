@@ -10,7 +10,16 @@
   <nav class="navbar navbar-dark bg-dark mb-4">
     <div class="container">
       <a class="navbar-brand" href="/">DevInsight AI Lite</a>
-      <a class="btn btn-primary" href="/ui/new">New issue</a>
+      <div class="d-flex align-items-center gap-2">
+        {% if request.state.user %}
+        <span class="text-white small">{{ request.state.user.username }} ({{ request.state.user.role }})</span>
+        <a class="btn btn-primary btn-sm" href="/ui/new">New issue</a>
+        <form method="post" action="/logout"><button class="btn btn-outline-light btn-sm">Sign out</button></form>
+        {% else %}
+        <a class="btn btn-outline-light btn-sm" href="/login">Sign in</a>
+        <a class="btn btn-primary btn-sm" href="/register">Register</a>
+        {% endif %}
+      </div>
     </div>
   </nav>
   <main class="container pb-5">

@@ -17,6 +17,7 @@
   </div>
 </div>
 
+{% if request.state.user and request.state.user.role == "developer" %}
 <form class="row g-2 mb-3" method="post" action="/ui/issues/{{ issue.id }}/status">
   <div class="col-auto">
     <label class="visually-hidden" for="status">Status</label>
@@ -28,12 +29,15 @@
   </div>
   <div class="col-auto"><button class="btn btn-dark" type="submit">Change status</button></div>
 </form>
+{% endif %}
 
 <div class="d-flex gap-2">
-  <a class="btn btn-outline-primary" href="/ui/issues/{{ issue.id }}/edit">Edit</a>
+  {% if editable %}<a class="btn btn-outline-primary" href="/ui/issues/{{ issue.id }}/edit">Edit</a>{% endif %}
+  {% if request.state.user and request.state.user.role == "developer" %}
   <form method="post" action="/ui/issues/{{ issue.id }}/delete" onsubmit="return confirm('Delete this issue?')">
     <button class="btn btn-outline-danger" type="submit">Delete</button>
   </form>
+  {% endif %}
   <a class="btn btn-link" href="/">Back to list</a>
 </div>
 {% endblock %}

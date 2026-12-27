@@ -1,16 +1,5 @@
-import pytest
-from fastapi.testclient import TestClient
-
-from devinsight.api import create_app
-
 FORM = {"title": "Login fails", "description": "The login button does nothing.",
-        "priority": "high", "category": "bug"}
-
-
-@pytest.fixture
-def client(tmp_path):
-    with TestClient(create_app(f"sqlite:///{tmp_path / 'web.db'}")) as test_client:
-        yield test_client
+        "priority": "high", "category": "bug", "confirmed": "1"}
 
 
 def test_create_edit_and_change_status(client):
